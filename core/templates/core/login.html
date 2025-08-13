@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block title %}Iniciar Sesión | VianApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: none">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-radius: 10px;">
+        <h2 class="text-center mb-4">Iniciar Sesión</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <!-- Usuario -->
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Usuario o correo:</label>
+                {{ form.username.errors }}
+                <input type="text" name="username" id="id_username" class="form-control"
+                       value="{{ form.username.value|default_if_none:'' }}">
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Contraseña:</label>
+                {{ form.password.errors }}
+                <input type="password" name="password" id="id_password" class="form-control">
+            </div>
+
+            <!-- Botón -->
+            <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+        </form>
+
+        <p class="text-center mt-3">
+            ¿No tienes cuenta? <a href="{% url 'register' %}">Regístrate</a>
+        </p>
+        <p class="text-center mt-2">
+            <a href="{% url 'parqueadero_login' %}" style="text-decoration: underline; color: #007bff; cursor: pointer;">Iniciar sesión como parqueadero</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

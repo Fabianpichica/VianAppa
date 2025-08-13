@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+{% block title %}Registro | VianApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: none;">
+    <div class="card shadow p-4" style="width: 100%; max-width: 450px; border-radius: 10px;">
+        <h2 class="text-center mb-4">Registro</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <!-- Usuario -->
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Usuario:</label>
+                {{ form.username.errors }}
+                <input type="text" name="username" id="id_username" class="form-control"
+                       value="{{ form.username.value|default_if_none:'' }}">
+            </div>
+
+            <!-- Correo -->
+            <div class="mb-3">
+                <label for="id_email" class="form-label">Correo electrónico:</label>
+                {{ form.email.errors }}
+                <input type="email" name="email" id="id_email" class="form-control"
+                       value="{{ form.email.value|default_if_none:'' }}">
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+                <label for="id_password1" class="form-label">Contraseña:</label>
+                {{ form.password1.errors }}
+                <input type="password" name="password1" id="id_password1" class="form-control">
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="mb-3">
+                <label for="id_password2" class="form-label">Repetir contraseña:</label>
+                {{ form.password2.errors }}
+                <input type="password" name="password2" id="id_password2" class="form-control">
+            </div>
+
+            <!-- Botón -->
+            <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+        </form>
+
+        <p class="text-center mt-3">
+            ¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión</a>
+        </p>
+        <p class="text-center mt-2">
+            <a href="{% url 'parqueadero_register' %}" style="text-decoration: underline; color: #007bff; cursor: pointer;">Registrarse como parqueadero</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

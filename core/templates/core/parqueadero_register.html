@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+{% block title %}Registro Parqueadero | VianApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: none;">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-radius: 10px;">
+        <h2 class="text-center mb-4">Registro de Parqueadero Privado</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="mb-3">
+                <label for="id_nombre_parqueadero" class="form-label">Nombre del parqueadero:</label>
+                {{ form.nombre_parqueadero.errors }}
+                <input type="text" name="nombre_parqueadero" id="id_nombre_parqueadero" class="form-control" value="{{ form.nombre_parqueadero.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_nit" class="form-label">NIT:</label>
+                {{ form.nit.errors }}
+                <input type="text" name="nit" id="id_nit" class="form-control" value="{{ form.nit.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_direccion" class="form-label">Dirección:</label>
+                {{ form.direccion.errors }}
+                <input type="text" name="direccion" id="id_direccion" class="form-control" value="{{ form.direccion.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_ciudad" class="form-label">Ciudad:</label>
+                {{ form.ciudad.errors }}
+                <input type="text" name="ciudad" id="id_ciudad" class="form-control" value="{{ form.ciudad.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_telefono" class="form-label">Teléfono:</label>
+                {{ form.telefono.errors }}
+                <input type="text" name="telefono" id="id_telefono" class="form-control" value="{{ form.telefono.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_latitud" class="form-label">Latitud:</label>
+                {{ form.latitud.errors }}
+                <input type="text" name="latitud" id="id_latitud" class="form-control" value="{{ form.latitud.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_longitud" class="form-label">Longitud:</label>
+                {{ form.longitud.errors }}
+                <input type="text" name="longitud" id="id_longitud" class="form-control" value="{{ form.longitud.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Contraseña:</label>
+                {{ form.password.errors }}
+                <input type="password" name="password" id="id_password" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="id_imagen" class="form-label">Imagen del parqueadero:</label>
+                {{ form.imagen.errors }}
+                <input type="file" name="imagen" id="id_imagen" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Registrar Parqueadero</button>
+        </form>
+        <p class="text-center mt-3">
+            <a href="{% url 'register' %}">Volver al registro de usuario</a>
+        </p>
+        <p class="text-center mt-2">
+            <a href="{% url 'parqueadero_login' %}" style="text-decoration: underline; color: #007bff; cursor: pointer;">Iniciar sesión como parqueadero</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

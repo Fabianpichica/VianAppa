@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block title %}Iniciar Sesión Parqueadero | VianApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; background-color: none;">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-radius: 10px;">
+        <h2 class="text-center mb-4">Iniciar Sesión como Parqueadero</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            <div class="mb-3">
+                <label for="id_nit" class="form-label">NIT:</label>
+                <input type="text" name="nit" id="id_nit" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Contraseña:</label>
+                <input type="password" name="password" id="id_password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+        </form>
+        <p class="text-center mt-3">
+            <a href="{% url 'parqueadero_register' %}">¿No tienes cuenta? Regístrate como parqueadero</a>
+        </p>
+        <p class="text-center mt-2">
+            <a href="{% url 'login' %}" style="text-decoration: underline; color: #007bff; cursor: pointer;">Iniciar sesión como usuario</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

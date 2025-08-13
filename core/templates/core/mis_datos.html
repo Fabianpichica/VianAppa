@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block title %}Mis Datos{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Mis Datos</h2>
+    <p><strong>Usuario:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+</div>
+{% endblock %}
